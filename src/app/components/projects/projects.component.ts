@@ -1,6 +1,9 @@
 import { Component, HostListener, computed, effect, signal } from '@angular/core';
-import { PROJECTS, Project } from '../../data/portfolio.data';
+import { ABILITIES, INDUSTRIES, PR_CASE, PROJECTS, Project } from '../../data/projects.data';
+import { ROLES } from '../../data/portfolio.data';
 import { RevealDirective } from '../../directives/reveal.directive';
+
+type Tab = 'content' | 'pr';
 
 @Component({
   selector: 'app-projects',
@@ -9,14 +12,31 @@ import { RevealDirective } from '../../directives/reveal.directive';
   styleUrl: './projects.component.scss',
 })
 export class ProjectsComponent {
-  projects = PROJECTS;
+  /* data */
+  abilities = ABILITIES;
+  industries = INDUSTRIES;
+  pr = PR_CASE;
+  cvContent = ROLES.find((r) => r.id === 'creator')!.cv;
+  cvPr = ROLES.find((r) => r.id === 'pr')!.cv;
+
+  brands = PROJECTS.length;
+  totalPosts = PROJECTS.reduce((n, p) => n + p.posts.length, 0);
+  totalIndustries = new Set(PROJECTS.map((p) => p.industry)).size;
+
+  /* ui state */
+  tab = signal<Tab>('content');
+  filter = signal('All');
   active = signal<Project | null>(null);
-  zoom = signal<number | null>(null); // index of the post open in the viewer
+  zoom = signal<number | null>(null); // index of the design open in the viewer
+
+  shown = computed(() =>
+    this.filter() === 'All' ? PROJECTS : PROJECTS.filter((p) => p.industry === this.filter()),
+  );
 
   zoomSrc = computed(() => {
     const p = this.active();
     const i = this.zoom();
-    return p && i !== null ? p.posts[i] : null;
+    return p && i !== null ? p.posts[i].image : null;
   });
 
   private startX = 0;
@@ -27,6 +47,10 @@ export class ProjectsComponent {
       document.body.classList.toggle('modal-open', this.active() !== null);
       onCleanup(() => document.body.classList.remove('modal-open'));
     });
+  }
+
+  count(industry: string) {
+    return industry === 'All' ? PROJECTS.length : PROJECTS.filter((p) => p.industry === industry).length;
   }
 
   open(p: Project) {

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { CLIENTS, PROJECTS } from '../../data/portfolio.data';
+import { CLIENTS } from '../../data/portfolio.data';
+import { PROJECTS } from '../../data/projects.data';
 import { RevealDirective } from '../../directives/reveal.directive';
 
 @Component({

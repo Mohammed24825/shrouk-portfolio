@@ -1,38 +1,118 @@
 <section class="section" id="projects">
   <div class="section-head" reveal>
     <span class="tag"><i class="bi bi-stars"></i> Projects</span>
-    <h2>Brands I’ve created for</h2>
-    <p>Pick a project to see the content I made</p>
+    <h2>My work, design and words</h2>
+    <p>Real posts I wrote for real brands, and how I work as a content creator and PR manager</p>
   </div>
 
-  <div class="grid">
-    @for (p of projects; track p.id; let i = $index) {
-      <div class="cell" reveal [style.transition-delay.ms]="(i % 4) * 90">
-        <button class="card project" (click)="open(p)" [attr.aria-label]="'Open ' + p.title">
-          <div class="cover">
-            <img [src]="p.posts[0]" [alt]="p.title + ' design'" loading="lazy" />
-            <span class="count"><i class="bi bi-images"></i> {{ p.posts.length }} posts</span>
-            <span class="logo"><img [src]="p.logo" [alt]="p.title + ' logo'" loading="lazy" /></span>
+  <!-- one tab per job title -->
+  <div class="tabs" role="tablist" reveal>
+    <span class="thumb" [style.transform]="tab() === 'pr' ? 'translateX(100%)' : 'translateX(0)'"></span>
+    <button role="tab" [class.on]="tab() === 'content'" [attr.aria-selected]="tab() === 'content'" (click)="tab.set('content')">
+      <i class="bi bi-pen-fill"></i> Content Creator
+    </button>
+    <button role="tab" [class.on]="tab() === 'pr'" [attr.aria-selected]="tab() === 'pr'" (click)="tab.set('pr')">
+      <i class="bi bi-megaphone-fill"></i> Influencer &amp; PR
+    </button>
+  </div>
+
+  <!-- ================= CONTENT CREATOR ================= -->
+  @if (tab() === 'content') {
+    <div class="pane">
+      <div class="abilities">
+        @for (a of abilities; track a.title; let i = $index) {
+          <div class="ability" [style.--i]="i">
+            <span class="ic"><i class="bi" [class]="a.icon"></i></span>
+            <h4>{{ a.title }}</h4>
+            <p>{{ a.text }}</p>
           </div>
+        }
+      </div>
 
-          <div class="body">
-            <span class="meta">{{ p.category }}</span>
-            <h3>{{ p.title }}</h3>
-            <p>{{ p.text }}</p>
+      <div class="stats">
+        <div class="stat"><b>{{ brands }}</b><span>Brands</span></div>
+        <div class="stat"><b>{{ totalPosts }}</b><span>Posts</span></div>
+        <div class="stat"><b>{{ totalIndustries }}</b><span>Industries</span></div>
+        <div class="stat"><b>AR</b><span>Egyptian Arabic copy</span></div>
+      </div>
 
-            <div class="tags">
-              @for (t of p.tags; track t) { <span>{{ t }}</span> }
+      <div class="filters" role="group" aria-label="Filter by industry">
+        @for (i of industries; track i) {
+          <button class="fchip" [class.on]="filter() === i" (click)="filter.set(i)">
+            {{ i }} <small>{{ count(i) }}</small>
+          </button>
+        }
+      </div>
+
+      <div class="grid">
+        @for (p of shown(); track p.id; let i = $index) {
+          <button class="card project" [style.--i]="i" (click)="open(p)" [attr.aria-label]="'Open case study: ' + p.title">
+            <div class="cover">
+              <img [src]="p.posts[0].image" [alt]="p.title + ' design'" loading="lazy" />
+              <span class="count"><i class="bi bi-images"></i> {{ p.posts.length }} posts</span>
+              <span class="logo"><img [src]="p.logo" [alt]="p.title + ' logo'" loading="lazy" /></span>
             </div>
 
-            <span class="view">View designs <i class="bi bi-arrow-right"></i></span>
-          </div>
-        </button>
+            <div class="body">
+              <span class="meta">{{ p.category }}</span>
+              <h3>{{ p.title }}</h3>
+              <p>{{ p.summary }}</p>
+
+              <div class="tags">
+                @for (s of p.skills; track s) { <span>{{ s }}</span> }
+              </div>
+
+              <span class="view">Open case study <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </button>
+        }
       </div>
-    }
-  </div>
+
+      <a class="cv-link" [href]="cvContent" download>
+        <i class="bi bi-download"></i> Download my Content Creator CV
+      </a>
+    </div>
+  }
+
+  <!-- ================= INFLUENCER & PR ================= -->
+  @if (tab() === 'pr') {
+    <div class="pane">
+      <article class="card pr">
+        <header>
+          <span class="ic big"><i class="bi bi-megaphone-fill"></i></span>
+          <div>
+            <span class="meta">{{ pr.period }} · {{ pr.about }}</span>
+            <h3>{{ pr.role }}</h3>
+            <strong>{{ pr.company }}</strong>
+          </div>
+        </header>
+
+        <p class="intro">{{ pr.intro }}</p>
+
+        <div class="flow">
+          @for (s of pr.steps; track s.title; let i = $index) {
+            <div class="step" [style.--i]="i">
+              <span class="num">{{ i + 1 }}</span>
+              <span class="ic"><i class="bi" [class]="s.icon"></i></span>
+              <h4>{{ s.title }}</h4>
+              <p>{{ s.text }}</p>
+            </div>
+          }
+        </div>
+
+        <div class="tags">
+          @for (s of pr.skills; track s) { <span>{{ s }}</span> }
+        </div>
+
+        <a class="cv-link" [href]="cvPr" download>
+          <i class="bi bi-download"></i> Download my Influencer &amp; PR CV
+        </a>
+      </article>
+    </div>
+  }
 </section>
 
-<!-- project window -->
+<!-- ================= CASE STUDY WINDOW ================= -->
 @if (active(); as p) {
   <div class="backdrop" (click)="close()">
     <div class="modal card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" [attr.aria-label]="p.title">
@@ -43,31 +123,66 @@
         <div>
           <span class="meta">{{ p.category }}</span>
           <h3>{{ p.title }}</h3>
+          <div class="pills">
+            <span><i class="bi bi-facebook"></i> {{ p.platform }}</span>
+            <span><i class="bi bi-tag-fill"></i> {{ p.industry }}</span>
+            <span><i class="bi bi-translate"></i> Arabic</span>
+          </div>
         </div>
       </header>
 
-      <p class="desc">{{ p.text }}</p>
+      <div class="facts">
+        <div class="fact">
+          <h4><i class="bi bi-bullseye"></i> The brief</h4>
+          <p>{{ p.summary }}</p>
+          <p class="goal"><b>Goal:</b> {{ p.goal }}</p>
+        </div>
 
-      <div class="tags">
-        @for (t of p.tags; track t) { <span>{{ t }}</span> }
+        <div class="fact">
+          <h4><i class="bi bi-list-check"></i> What I did</h4>
+          <ul>
+            @for (d of p.did; track d) {
+              <li><i class="bi bi-heart-fill"></i><span>{{ d }}</span></li>
+            }
+          </ul>
+          <div class="tags">
+            @for (s of p.skills; track s) { <span>{{ s }}</span> }
+          </div>
+        </div>
       </div>
 
-      <h4><i class="bi bi-images"></i> My designs</h4>
+      <h4 class="posts-title"><i class="bi bi-images"></i> The posts: design + my copy</h4>
 
       <div class="posts">
-        @for (src of p.posts; track src; let n = $index) {
-          <button class="post" (click)="zoom.set(n)" [attr.aria-label]="'Open design ' + (n + 1)">
-            <img [src]="src" [alt]="p.title + ' design ' + (n + 1)" />
-            <span class="num">{{ n + 1 }}</span>
-            <span class="zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-          </button>
+        @for (post of p.posts; track post.image; let n = $index) {
+          <article class="post-row">
+            <button class="shot" (click)="zoom.set(n)" [attr.aria-label]="'Open design ' + (n + 1) + ' full screen'">
+              <img [src]="post.image" [alt]="p.title + ' design ' + (n + 1)" />
+              @if (post.video) { <span class="vid"><i class="bi bi-play-fill"></i> Video post</span> }
+              <span class="zoom"><i class="bi bi-arrows-fullscreen"></i></span>
+            </button>
+
+            <div class="copy">
+              <div class="label"><i class="bi bi-pen-fill"></i> Caption I wrote <span>{{ post.date }}</span></div>
+
+              <blockquote class="fb" dir="rtl" lang="ar">{{ post.caption }}</blockquote>
+              @if (post.trimmed) { <small class="note">Phone number and address left out.</small> }
+
+              <div class="label en-label"><i class="bi bi-translate"></i> In English</div>
+              <p class="en">{{ post.en }}</p>
+
+              <div class="angles">
+                @for (a of post.angles; track a) { <span>{{ a }}</span> }
+              </div>
+            </div>
+          </article>
         }
       </div>
     </div>
   </div>
 }
 
-<!-- full-screen viewer -->
+<!-- ================= FULL-SCREEN DESIGN VIEWER ================= -->
 @if (zoomSrc(); as src) {
   <div class="viewer" (click)="zoom.set(null)">
     <button class="x top" (click)="zoom.set(null)" aria-label="Close viewer"><i class="bi bi-x-lg"></i></button>
@@ -94,19 +209,6 @@
           (pointerup)="swipeEnd($event)"
           draggable="false"
         />
-      }
-    </div>
-
-    <div class="dots" (click)="$event.stopPropagation()">
-      @for (s of active()?.posts ?? []; track s; let n = $index) {
-        <button
-          class="thumb"
-          [class.on]="zoom() === n"
-          (click)="zoom.set(n)"
-          [attr.aria-label]="'Go to design ' + (n + 1)"
-        >
-          <img [src]="s" alt="" />
-        </button>
       }
     </div>
   </div>
