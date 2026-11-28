@@ -8,28 +8,35 @@
   <div class="grid">
     @for (p of projects; track p.id; let i = $index) {
       <div class="cell" reveal [style.transition-delay.ms]="(i % 4) * 90">
-        <button class="card project" (click)="active.set(p)">
-          <div class="top">
+        <button class="card project" (click)="open(p)" [attr.aria-label]="'Open ' + p.title">
+          <div class="cover">
+            <img [src]="p.posts[0]" [alt]="p.title + ' design'" loading="lazy" />
+            <span class="count"><i class="bi bi-images"></i> {{ p.posts.length }} posts</span>
             <span class="logo"><img [src]="p.logo" [alt]="p.title + ' logo'" loading="lazy" /></span>
-            <i class="bi bi-heart-fill fav"></i>
           </div>
-          <span class="meta">{{ p.category }}</span>
-          <h3>{{ p.title }}</h3>
-          <p>{{ p.text }}</p>
-          <div class="tags">
-            @for (t of p.tags; track t) { <span>{{ t }}</span> }
+
+          <div class="body">
+            <span class="meta">{{ p.category }}</span>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.text }}</p>
+
+            <div class="tags">
+              @for (t of p.tags; track t) { <span>{{ t }}</span> }
+            </div>
+
+            <span class="view">View designs <i class="bi bi-arrow-right"></i></span>
           </div>
-          <span class="view">View posts <i class="bi bi-arrow-right"></i></span>
         </button>
       </div>
     }
   </div>
 </section>
 
+<!-- project window -->
 @if (active(); as p) {
-  <div class="backdrop" (click)="active.set(null)">
+  <div class="backdrop" (click)="close()">
     <div class="modal card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" [attr.aria-label]="p.title">
-      <button class="x" (click)="active.set(null)" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+      <button class="x" (click)="close()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
 
       <header>
         <span class="logo big"><img [src]="p.logo" [alt]="p.title + ' logo'" /></span>
@@ -45,11 +52,13 @@
         @for (t of p.tags; track t) { <span>{{ t }}</span> }
       </div>
 
-      <h4><i class="bi bi-images"></i> My posts</h4>
+      <h4><i class="bi bi-images"></i> My designs</h4>
+
       <div class="posts">
         @for (src of p.posts; track src; let n = $index) {
-          <button class="post" (click)="zoom.set(src)" [attr.aria-label]="'Open post ' + (n + 1)">
-            <img [src]="src" [alt]="p.title + ' post ' + (n + 1)" loading="lazy" />
+          <button class="post" (click)="zoom.set(n)" [attr.aria-label]="'Open design ' + (n + 1)">
+            <img [src]="src" [alt]="p.title + ' design ' + (n + 1)" />
+            <span class="num">{{ n + 1 }}</span>
             <span class="zoom"><i class="bi bi-arrows-fullscreen"></i></span>
           </button>
         }
@@ -58,9 +67,47 @@
   </div>
 }
 
-@if (zoom(); as z) {
+<!-- full-screen viewer -->
+@if (zoomSrc(); as src) {
   <div class="viewer" (click)="zoom.set(null)">
-    <img [src]="z" alt="Post preview" (click)="$event.stopPropagation()" />
-    <button class="x" (click)="zoom.set(null)" aria-label="Close preview"><i class="bi bi-x-lg"></i></button>
+    <button class="x top" (click)="zoom.set(null)" aria-label="Close viewer"><i class="bi bi-x-lg"></i></button>
+
+    <div class="counter">
+      {{ active()?.title }} <b>{{ (zoom() ?? 0) + 1 }} / {{ active()?.posts?.length }}</b>
+    </div>
+
+    @if ((active()?.posts?.length ?? 0) > 1) {
+      <button class="nav prev" (click)="prev(); $event.stopPropagation()" aria-label="Previous design">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      <button class="nav next" (click)="next(); $event.stopPropagation()" aria-label="Next design">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    }
+
+    <div class="stage" (click)="$event.stopPropagation()">
+      @for (s of [src]; track s) {
+        <img
+          [src]="s"
+          [alt]="(active()?.title ?? '') + ' design'"
+          (pointerdown)="swipeStart($event)"
+          (pointerup)="swipeEnd($event)"
+          draggable="false"
+        />
+      }
+    </div>
+
+    <div class="dots" (click)="$event.stopPropagation()">
+      @for (s of active()?.posts ?? []; track s; let n = $index) {
+        <button
+          class="thumb"
+          [class.on]="zoom() === n"
+          (click)="zoom.set(n)"
+          [attr.aria-label]="'Go to design ' + (n + 1)"
+        >
+          <img [src]="s" alt="" />
+        </button>
+      }
+    </div>
   </div>
 }
