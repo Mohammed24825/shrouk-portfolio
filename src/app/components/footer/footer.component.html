@@ -1,0 +1,13 @@
+<footer>
+  <p class="made">Made with full of love <i class="bi bi-heart-fill"></i></p>
+  <!--<p class="made">Made with <i class="bi bi-heart-fill"></i> by {{ profile.name }}</p>-->
+
+  <div class="social">
+    <a [href]="'mailto:' + profile.email" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+    <a [href]="profile.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+  </div>
+
+  <p class="copy">Updated in {{ date }} </p>
+
+  <a href="#home" class="top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
+</footer>

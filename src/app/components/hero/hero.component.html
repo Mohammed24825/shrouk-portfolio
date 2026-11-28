@@ -1,0 +1,129 @@
+<section class="hero" id="home" [attr.data-phase]="state.phase()">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <!-- the dark room -->
+  <div class="darkness"></div>
+
+  <!-- the lamp -->
+  <div class="lamp-wrap">
+    <app-lamp
+      [on]="state.lightOn()"
+      [flicker]="state.phase() === 'banner'"
+      (pulled)="state.toggleLight()"
+    />
+    <div class="hint">
+      <span>Pull the heart down to turn on the light</span>
+      <i class="bi bi-arrow-down"></i>
+    </div>
+  </div>
+
+    <!-- glowing name -->
+  <div
+    class="banner"
+    [class.lit]="state.phase() === 'banner' || state.phase() === 'turningOn'"
+    [class.out]="state.phase() === 'turningOn'"
+    [class.gone]="state.phase() === 'on'"
+    aria-hidden="true"
+  >
+    <div class="glow"></div>
+
+    <p class="kicker">Portfolio</p>
+
+    <h2 class="tubes">
+      @for (w of signWords; track $index) {
+        <span class="word">
+          @for (ch of w; track ch.i) {
+            <span class="tube" [style.--i]="ch.i">{{ ch.c }}</span>
+          }
+        </span>
+      }
+    </h2>
+
+    <p class="role">Content Creator &nbsp;·&nbsp; Influencer &amp; PR</p>
+  </div>
+
+  <!-- heart that grows and carries us to the home page -->
+  <div class="wipe" aria-hidden="true">
+    <svg viewBox="0 0 16 16">
+      <defs>
+        <linearGradient id="wipeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffb3d3" />
+          <stop offset="1" stop-color="#ec5f98" />
+        </linearGradient>
+      </defs>
+      <path d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314" fill="url(#wipeGrad)" />
+    </svg>
+  </div>
+
+  <!-- the content -->
+  <div class="content">
+    <div class="text">
+      <p class="hello"><i class="bi bi-stars"></i> Hello, I’m</p>
+      <h1 class="name">{{ profile.name }}</h1>
+
+      <div class="typing-line">
+        <i class="bi bi-keyboard"></i>
+        <span class="typed">{{ typed() }}</span><span class="caret"></span>
+      </div>
+
+      <div class="keyboard" [class.visible]="typing()" aria-hidden="true">
+        @for (row of keyRows; track $index) {
+          <div class="row">
+            @for (k of row; track k) {
+              <span class="key" [class.active]="activeKey() === k">{{ k }}</span>
+            }
+          </div>
+        }
+        <div class="row"><span class="key space" [class.active]="activeKey() === ' '"></span></div>
+      </div>
+
+      <!-- role toggle -->
+      <div class="role-toggle" role="tablist">
+        <span class="thumb" [style.transform]="state.role() === 'pr' ? 'translateX(100%)' : 'translateX(0)'"></span>
+        @for (r of roles; track r.id) {
+          <button
+            role="tab"
+            [attr.aria-selected]="state.role() === r.id"
+            [class.active]="state.role() === r.id"
+            (click)="state.setRole(r.id)"
+          >{{ r.label }}</button>
+        }
+      </div>
+
+      <!-- role data (re-animates whenever the role changes) -->
+      @for (r of [state.currentRole()]; track r.id) {
+        <div class="role-card">
+          <p class="summary">{{ r.summary }}</p>
+
+          <ul class="highlights">
+            @for (h of r.highlights; track h; let i = $index) {
+              <li [style.animation-delay]="i * 120 + 150 + 'ms'">
+                <i class="bi bi-heart-fill"></i><span>{{ h }}</span>
+              </li>
+            }
+          </ul>
+
+          <div class="chips">
+            @for (s of r.skills; track s; let i = $index) {
+              <span class="chip" [style.animation-delay]="i * 70 + 300 + 'ms'">{{ s }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="photo">
+      <div class="frame">
+        @if (!imgFailed()) {
+          <img [src]="profile.photo" alt="Shrouk Ashraf" (error)="imgFailed.set(true)" />
+        } @else {
+          <div class="initials">SA</div>
+        }
+      </div>
+      <i class="bi bi-heart-fill float f1"></i>
+      <i class="bi bi-stars float f2"></i>
+      <i class="bi bi-chat-heart-fill float f3"></i>
+    </div>
+  </div>
+</section>

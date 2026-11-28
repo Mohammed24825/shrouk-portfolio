@@ -1,0 +1,28 @@
+<header class="nav" [class.show]="state.phase() === 'on'" [class.scrolled]="scrolled()">
+  <div class="bar">
+    <a href="#home" class="logo">
+      <i class="bi bi-lightbulb-fill"></i>
+      <span class="neon">Shrouk Ashraf</span>
+    </a>
+
+    <nav class="links" [class.open]="menuOpen()">
+      @for (l of links; track l.href) {
+        <a [href]="l.href" (click)="menuOpen.set(false)">{{ l.label }}</a>
+      }
+    </nav>
+
+    <div class="actions">
+      <button class="icon-btn" (click)="theme.toggle()" aria-label="Toggle light and dark mode">
+        <i class="bi" [class.bi-moon-stars-fill]="theme.theme() === 'light'" [class.bi-sun-fill]="theme.theme() === 'dark'"></i>
+      </button>
+
+      <a class="btn-cv" [href]="cvHref()" download>
+        <i class="bi bi-download"></i><span>Download CV</span>
+      </a>
+
+      <button class="icon-btn burger" (click)="menuOpen.set(!menuOpen())" aria-label="Menu">
+        <i class="bi" [class.bi-list]="!menuOpen()" [class.bi-x-lg]="menuOpen()"></i>
+      </button>
+    </div>
+  </div>
+</header>

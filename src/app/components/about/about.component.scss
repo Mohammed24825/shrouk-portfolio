@@ -1,0 +1,100 @@
+.grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.bio {
+  padding: 30px;
+  position: sticky;
+  top: 90px;
+
+  p { color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
+}
+
+.info {
+  list-style: none;
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+
+  li { display: flex; align-items: center; gap: 12px; font-size: 0.92rem; word-break: break-all; }
+  i {
+    flex: none;
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    color: var(--primary);
+    background: var(--surface-2);
+  }
+}
+
+.timeline {
+  position: relative;
+  padding-left: 30px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 44px; bottom: 10px;
+    width: 2px;
+    background: linear-gradient(var(--primary), var(--accent));
+    border-radius: 2px;
+    opacity: 0.5;
+  }
+
+  > h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; color: var(--primary); }
+}
+
+.item {
+  position: relative;
+  margin-bottom: 18px;
+
+  .dot {
+    position: absolute;
+    left: -30px; top: 24px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 12px var(--glow);
+  }
+
+  .body { padding: 18px 22px; transition: transform 0.3s; &:hover { transform: translateX(6px); } }
+  .period { font-size: 0.78rem; color: var(--primary); font-weight: 500; }
+  h4 { margin: 4px 0 2px; font-size: 1.05rem; }
+  strong { font-size: 0.88rem; color: var(--accent); font-weight: 500; }
+  p { margin-top: 6px; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+}
+
+.skills {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.group {
+  padding: 24px;
+  h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 1.05rem; color: var(--primary); }
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: transform 0.25s, background 0.25s, color 0.25s;
+
+  &:hover { transform: translateY(-3px); background: var(--primary); color: #fff; }
+}
+
+@media (max-width: 900px) {
+  .grid, .skills { grid-template-columns: 1fr; }
+  .bio { position: static; }
+}

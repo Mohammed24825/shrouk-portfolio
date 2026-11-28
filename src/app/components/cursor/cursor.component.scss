@@ -1,0 +1,80 @@
+/* hide the normal cursor only when the custom one is running */
+body.has-cursor,
+body.has-cursor * {
+  cursor: none !important;
+}
+
+app-cursor {
+  display: contents;
+}
+
+.cur-heart,
+.cur-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  will-change: transform;
+}
+
+app-cursor.visible .cur-heart,
+app-cursor.visible .cur-ring {
+  opacity: 1;
+}
+
+.cur-heart svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 0 6px var(--glow));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cur-ring span {
+  display: block;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px dashed var(--primary);
+  opacity: 0.7;
+  animation: curSpin 8s linear infinite;
+  transition: transform 0.3s, background 0.3s, opacity 0.3s;
+}
+
+/* over buttons and links */
+app-cursor.hover .cur-heart svg { transform: rotate(8deg) scale(1.45); }
+app-cursor.hover .cur-ring span {
+  transform: scale(1.5);
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  opacity: 1;
+}
+
+/* while clicking */
+app-cursor.down .cur-heart svg { transform: rotate(-12deg) scale(0.8); }
+app-cursor.down .cur-ring span { transform: scale(0.75); }
+
+/* trail and click burst */
+.cur-spark {
+  position: fixed;
+  z-index: 9999;
+  font-size: 9px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px var(--glow));
+  animation: curSpark 0.8s ease-out forwards;
+}
+
+@keyframes curSpark {
+  from { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 18px))) scale(0.2) rotate(40deg);
+  }
+}
+
+@keyframes curSpin {
+  to { transform: rotate(360deg); }
+}

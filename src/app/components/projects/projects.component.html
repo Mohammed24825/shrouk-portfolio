@@ -1,0 +1,66 @@
+<section class="section" id="projects">
+  <div class="section-head" reveal>
+    <span class="tag"><i class="bi bi-stars"></i> Projects</span>
+    <h2>Brands I’ve created for</h2>
+    <p>Pick a project to see the content I made</p>
+  </div>
+
+  <div class="grid">
+    @for (p of projects; track p.id; let i = $index) {
+      <div class="cell" reveal [style.transition-delay.ms]="(i % 4) * 90">
+        <button class="card project" (click)="active.set(p)">
+          <div class="top">
+            <span class="logo"><img [src]="p.logo" [alt]="p.title + ' logo'" loading="lazy" /></span>
+            <i class="bi bi-heart-fill fav"></i>
+          </div>
+          <span class="meta">{{ p.category }}</span>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.text }}</p>
+          <div class="tags">
+            @for (t of p.tags; track t) { <span>{{ t }}</span> }
+          </div>
+          <span class="view">View posts <i class="bi bi-arrow-right"></i></span>
+        </button>
+      </div>
+    }
+  </div>
+</section>
+
+@if (active(); as p) {
+  <div class="backdrop" (click)="active.set(null)">
+    <div class="modal card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" [attr.aria-label]="p.title">
+      <button class="x" (click)="active.set(null)" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+
+      <header>
+        <span class="logo big"><img [src]="p.logo" [alt]="p.title + ' logo'" /></span>
+        <div>
+          <span class="meta">{{ p.category }}</span>
+          <h3>{{ p.title }}</h3>
+        </div>
+      </header>
+
+      <p class="desc">{{ p.text }}</p>
+
+      <div class="tags">
+        @for (t of p.tags; track t) { <span>{{ t }}</span> }
+      </div>
+
+      <h4><i class="bi bi-images"></i> My posts</h4>
+      <div class="posts">
+        @for (src of p.posts; track src; let n = $index) {
+          <button class="post" (click)="zoom.set(src)" [attr.aria-label]="'Open post ' + (n + 1)">
+            <img [src]="src" [alt]="p.title + ' post ' + (n + 1)" loading="lazy" />
+            <span class="zoom"><i class="bi bi-arrows-fullscreen"></i></span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+@if (zoom(); as z) {
+  <div class="viewer" (click)="zoom.set(null)">
+    <img [src]="z" alt="Post preview" (click)="$event.stopPropagation()" />
+    <button class="x" (click)="zoom.set(null)" aria-label="Close preview"><i class="bi bi-x-lg"></i></button>
+  </div>
+}

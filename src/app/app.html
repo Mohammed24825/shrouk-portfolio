@@ -1,0 +1,15 @@
+<app-cursor />
+<app-navbar />
+
+<main>
+  <app-hero />
+
+  @if (state.phase() === 'on') {
+    <app-about />
+    <app-education />
+    <app-projects />
+    <app-clients />
+    <app-contact />
+    <app-footer />
+  }
+</main>

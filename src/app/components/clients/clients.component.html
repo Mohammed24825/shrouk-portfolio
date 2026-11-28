@@ -1,0 +1,15 @@
+<section class="clients" reveal>
+  <p class="label"><i class="bi bi-heart-fill"></i> Clients I have worked with</p>
+
+  <div class="marquee">
+    <div class="track">
+      @for (n of loop; track n) {
+        @for (c of clients; track c.name) {
+          <div class="item" [attr.aria-hidden]="n === 1">
+            <img [src]="c.logo" [alt]="n === 0 ? c.name : ''" loading="lazy" />
+          </div>
+        }
+      }
+    </div>
+  </div>
+</section>

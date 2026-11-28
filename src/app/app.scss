@@ -1,0 +1,15 @@
+.stub {
+  min-height: 70vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  scroll-margin-top: 80px;
+  color: var(--muted);
+
+  h2 {
+    font-family: var(--font-head);
+    text-transform: capitalize;
+    color: var(--primary);
+    font-size: 2.4rem;
+  }
+}

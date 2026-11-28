@@ -1,0 +1,49 @@
+<section class="section" id="about">
+  <div class="section-head" reveal>
+    <span class="tag"><i class="bi bi-person-heart"></i> About me</span>
+    <h2>A little about me</h2>
+    <p>Who I am and what I’ve been doing</p>
+  </div>
+
+  <div class="grid">
+    <div class="card bio" reveal>
+      @for (p of about.bio; track $index) {
+        <p>{{ p }}</p>
+      }
+
+      <ul class="info">
+        <li><i class="bi bi-geo-alt-fill"></i>{{ profile.location }}</li>
+        <li><i class="bi bi-envelope-heart-fill"></i>{{ profile.email }}</li>
+        <li><i class="bi bi-telephone-fill"></i>{{ profile.phone }}</li>
+      </ul>
+    </div>
+
+    <div class="timeline">
+      <h3 reveal><i class="bi bi-briefcase-fill"></i> Experience</h3>
+      @for (e of experience; track e.company + e.period; let i = $index) {
+        <div class="item" reveal [style.transition-delay.ms]="i * 90">
+          <span class="dot"></span>
+          <div class="card body">
+            <span class="period">{{ e.period }}</span>
+            <h4>{{ e.role }}</h4>
+            <strong>{{ e.company }}</strong>
+            <p>{{ e.text }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="skills">
+    @for (g of groups; track g.title; let i = $index) {
+      <div class="card group" reveal [style.transition-delay.ms]="i * 120">
+        <h3><i class="bi" [class]="g.icon"></i> {{ g.title }}</h3>
+        <div class="chips">
+          @for (s of g.items; track s) {
+            <span class="chip">{{ s }}</span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,42 @@
+<section class="section" id="education">
+  <div class="section-head" reveal>
+    <span class="tag"><i class="bi bi-mortarboard-fill"></i> Education</span>
+    <h2>My learning journey</h2>
+    <p>Degrees, courses and languages</p>
+  </div>
+
+  <div class="edu-grid">
+    @for (e of education; track e.title; let i = $index) {
+      <article class="card edu" reveal [style.transition-delay.ms]="i * 120">
+        <div class="icon"><i class="bi" [class]="e.icon"></i></div>
+        <span class="period">{{ e.period }}</span>
+        <h3>{{ e.title }}</h3>
+        <strong>{{ e.place }}</strong>
+        <p>{{ e.detail }}</p>
+        <span class="grade"><i class="bi bi-award-fill"></i> {{ e.grade }}</span>
+      </article>
+    }
+  </div>
+
+  <div class="extra">
+    <div class="card box" reveal>
+      <h3><i class="bi bi-journal-bookmark-fill"></i> Courses</h3>
+      @for (c of courses; track c.title) {
+        <div class="course">
+          <p>{{ c.title }}</p>
+          <span>{{ c.period }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="card box" reveal [style.transition-delay.ms]="120">
+      <h3><i class="bi bi-translate"></i> Languages</h3>
+      @for (l of languages; track l.name) {
+        <div class="lang">
+          <div class="row"><b>{{ l.name }}</b><span>{{ l.level }}</span></div>
+          <div class="bar"><span [style.--w]="l.percent + '%'"></span></div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

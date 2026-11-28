@@ -1,0 +1,90 @@
+<section class="section" id="contact">
+  <div class="section-head" reveal>
+    <span class="tag"><i class="bi bi-envelope-paper-heart-fill"></i> Contact</span>
+    <h2>Write me a letter</h2>
+    <p>Have a brand, a campaign or an idea? Say hello.</p>
+  </div>
+
+  <div class="stage">
+    <!-- left: pink panel -->
+    <aside class="panel" reveal>
+      <i class="bi bi-heart-fill fl f1"></i>
+      <i class="bi bi-stars fl f2"></i>
+      <i class="bi bi-balloon-heart-fill fl f3"></i>
+
+      <h3>Let’s create something lovely together</h3>
+      <p class="lead">Reach out in whatever way you like best. I’d love to hear from you.</p>
+
+      <ul class="rows">
+        <li>
+          <a [href]="'mailto:' + profile.email">
+            <span class="ic"><i class="bi bi-envelope-heart-fill"></i></span>
+            <span class="tx"><small>Email</small><b>{{ profile.email }}</b></span>
+          </a>
+        </li>
+        <li>
+          <a [href]="telHref">
+            <span class="ic"><i class="bi bi-telephone-fill"></i></span>
+            <span class="tx"><small>Phone</small><b>{{ profile.phone }}</b></span>
+          </a>
+        </li>
+        <li>
+          <div class="static">
+            <span class="ic"><i class="bi bi-geo-alt-fill"></i></span>
+            <span class="tx"><small>Based in</small><b>{{ profile.location }}</b></span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="round">
+        <a [href]="profile.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a [href]="'mailto:' + profile.email" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+        <a [href]="telHref" aria-label="Phone"><i class="bi bi-telephone-fill"></i></a>
+      </div>
+    </aside>
+
+    <!-- right: the letter -->
+    <div class="letter-wrap" reveal [style.transition-delay.ms]="120">
+      <div class="letter" [class.sent]="sent()">
+        <span class="tape"></span>
+        <span class="stamp"><i class="bi bi-heart-fill"></i></span>
+
+        <p class="dear">Dear Shrouk,</p>
+
+        <label class="line">
+          <i class="bi bi-person-heart"></i>
+          <input type="text" placeholder="My name is..." [value]="name()" (input)="name.set($any($event.target).value)" />
+        </label>
+
+        <label class="line">
+          <i class="bi bi-at"></i>
+          <input type="email" placeholder="You can reach me at..." [value]="email()" (input)="email.set($any($event.target).value)" />
+        </label>
+
+        <textarea
+          rows="5"
+          placeholder="I wanted to tell you..."
+          [value]="message()"
+          (input)="message.set($any($event.target).value)"
+        ></textarea>
+
+        <p class="sign">With love, <b>{{ name() || 'a new friend' }}</b></p>
+
+        @if (error()) {
+          <p class="error"><i class="bi bi-exclamation-circle-fill"></i> {{ error() }}</p>
+        }
+
+        <button class="send" (click)="send()" [disabled]="sent()">
+          <i class="bi bi-send-heart-fill"></i> Send my letter
+        </button>
+
+        <!-- envelope overlay -->
+        <div class="envelope" [class.show]="sent()" aria-live="polite">
+          <i class="bi bi-envelope-paper-heart-fill"></i>
+          <p>Your letter is on its way</p>
+          <small>Opening your email app...</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

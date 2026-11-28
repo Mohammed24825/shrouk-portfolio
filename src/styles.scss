@@ -1,0 +1,114 @@
+/* You can add global styles to this file, and also import other style files */
+@property --lit {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --font-body: 'Nunito', sans-serif;
+  --font-head: 'Fredoka', sans-serif;
+}
+
+
+:root,
+[data-theme='light'] {
+  --bg: #fff4f8;
+  --bg-soft: #ffe3ee;
+  --surface: #ffffff;
+  --surface-2: #fff0f6;
+  --text: #3d2733;
+  --muted: #8c6b7b;
+  --primary: #ec5f98;
+  --primary-soft: #f9c5da;
+  --accent: #b794f4;
+  --border: #f6d3e2;
+  --glow: rgba(236, 95, 152, 0.75);
+  --shadow: 0 22px 50px -22px rgba(236, 95, 152, 0.45);
+}
+
+[data-theme='dark'] {
+  --bg: #170d17;
+  --bg-soft: #2a1428;
+  --surface: #241424;
+  --surface-2: #2e1a2d;
+  --text: #fdeef5;
+  --muted: #cba3b6;
+  --primary: #ff7eb6;
+  --primary-soft: #5b2a47;
+  --accent: #c9a0ff;
+  --border: #3d2339;
+  --glow: rgba(255, 126, 182, 0.9);
+  --shadow: 0 22px 50px -22px rgba(0, 0, 0, 0.8);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+body.locked { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+
+/* ---------- shared section styles ---------- */
+.section {
+  position: relative;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 100px 24px;
+  scroll-margin-top: 70px;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 52px;
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--primary);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  h2 {
+    margin-top: 14px;
+    font-family: var(--font-head);
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    background: linear-gradient(120deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  p { margin-top: 8px; color: var(--muted); }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+/* scroll reveal (used by the reveal directive) */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+body.modal-open { overflow: hidden; }
