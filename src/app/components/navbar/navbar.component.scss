@@ -46,12 +46,24 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-family: var(--font-head);
   font-size: 1.35rem;
   font-weight: 700;
 
-  i { color: var(--primary); animation: neon 4s infinite; }
+  .mark {
+    width: 40px;
+    height: 40px;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px -8px var(--glow);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+  }
+
+  &:hover .mark {
+    transform: rotate(-8deg) scale(1.1);
+    box-shadow: 0 10px 26px -6px var(--glow);
+  }
 }
 
 .neon { animation: neon 4s infinite; }

@@ -1,15 +1,36 @@
-<section class="clients" reveal>
-  <p class="label"><i class="bi bi-heart-fill"></i> Clients I have worked with</p>
+<section class="clients" id="clients">
+  <i class="bi bi-heart-fill deco d1"></i>
+  <i class="bi bi-stars deco d2"></i>
+  <i class="bi bi-heart-fill deco d3"></i>
 
-  <div class="marquee">
-    <div class="track">
-      @for (n of loop; track n) {
-        @for (c of clients; track c.name) {
-          <div class="item" [attr.aria-hidden]="n === 1">
-            <img [src]="c.logo" [alt]="n === 0 ? c.name : ''" loading="lazy" />
-          </div>
-        }
-      }
-    </div>
+  <div class="section-head" reveal>
+    <span class="tag"><i class="bi bi-people-fill"></i> Clients</span>
+    <h2>Brands that trusted me</h2>
+    <p>Restaurants, clinics, stores and academies I’ve created content for</p>
+  </div>
+
+  <div class="stats" reveal>
+    <div class="stat"><b>{{ brands }}</b><span>Brands</span></div>
+    <div class="stat"><b>{{ projects }}</b><span>Projects</span></div>
+    <div class="stat"><b>{{ designs }}</b><span>Designs</span></div>
+  </div>
+
+  <div class="rows" reveal>
+    @for (row of rows; track $index) {
+      <div class="marquee">
+        <div class="track" [class.rev]="row.reverse">
+          @for (n of loop; track n) {
+            @for (c of row.items; track c.name) {
+              <figure class="logo-card" [attr.aria-hidden]="n === 1">
+                <div class="plate">
+                  <img [src]="c.logo" [alt]="n === 0 ? c.name : ''" loading="lazy" />
+                </div>
+                <figcaption>{{ c.name }}</figcaption>
+              </figure>
+            }
+          }
+        </div>
+      </div>
+    }
   </div>
 </section>

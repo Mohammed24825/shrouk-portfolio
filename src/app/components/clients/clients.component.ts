@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CLIENTS } from '../../data/portfolio.data';
+import { CLIENTS, PROJECTS } from '../../data/portfolio.data';
 import { RevealDirective } from '../../directives/reveal.directive';
 
 @Component({
@@ -10,5 +10,14 @@ import { RevealDirective } from '../../directives/reveal.directive';
 })
 export class ClientsComponent {
   clients = CLIENTS;
-  loop = [0, 1]; // the list is shown twice so the strip never ends
+  brands = CLIENTS.length;
+  projects = PROJECTS.length;
+  designs = PROJECTS.reduce((n, p) => n + p.posts.length, 0);
+
+  /* two rows going in opposite directions; each list is shown twice so the loop never ends */
+  rows = [
+    { items: CLIENTS, reverse: false },
+    { items: [...CLIENTS].reverse(), reverse: true },
+  ];
+  loop = [0, 1];
 }
