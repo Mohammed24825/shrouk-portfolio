@@ -10,15 +10,16 @@
     <app-lamp
       [on]="state.lightOn()"
       [flicker]="state.phase() === 'banner'"
+      [flickerOff]="state.phase() === 'turningOff'"
       (pulled)="state.toggleLight()"
     />
     <div class="hint">
-      <span>Pull the heart down to turn on the light</span>
+      <span>Drag the heart down to turn on the light</span>
       <i class="bi bi-arrow-down"></i>
     </div>
   </div>
 
-    <!-- glowing name -->
+  <!-- glowing name -->
   <div
     class="banner"
     [class.lit]="state.phase() === 'banner' || state.phase() === 'turningOn'"
@@ -27,6 +28,12 @@
     aria-hidden="true"
   >
     <div class="glow"></div>
+
+    <div class="sparks">
+      @for (s of sparks; track $index) {
+        <i class="bi" [class]="s.icon" [style.--x]="s.x" [style.--d]="s.d" [style.--s]="s.s"></i>
+      }
+    </div>
 
     <p class="kicker">Portfolio</p>
 

@@ -1,4 +1,9 @@
-<svg viewBox="0 0 300 340" [class.on]="on()" [class.flicker]="flicker()">
+<svg
+  viewBox="0 0 300 340"
+  [class.on]="on()"
+  [class.flicker]="flicker()"
+  [class.flickerOff]="flickerOff()"
+>
   <defs>
     <linearGradient id="shadeOn" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffc9e0" />
@@ -19,42 +24,43 @@
   </defs>
 
   <g class="swing">
-    <rect class="cord" x="148" y="-600" width="4" height="750" rx="2" />
-    <rect class="cap" x="136" y="146" width="28" height="14" rx="4" />
+    <rect class="cord" x="148" y="-600" width="4" height="772" rx="2" />
 
-    <path class="shade-off" d="M150 158 C100 158 78 200 62 246 L238 246 C222 200 200 158 150 158 Z" />
-    <ellipse class="rim" cx="150" cy="246" rx="88" ry="8" />
-    <circle class="bulb-off" cx="150" cy="256" r="15" />
+    <!-- the whole lamp dips a little while you pull the cord -->
+    <g [attr.transform]="'translate(0 ' + dy() * 0.14 + ')'">
+      <rect class="cap" x="136" y="146" width="28" height="14" rx="4" />
 
-    <!-- everything that "lights up" -->
-    <g class="lit">
-      <polygon class="beam" points="66,252 234,252 360,560 -60,560" fill="url(#beamGrad)" />
-      <path d="M150 158 C100 158 78 200 62 246 L238 246 C222 200 200 158 150 158 Z" fill="url(#shadeOn)" />
-      <circle cx="150" cy="258" r="75" fill="url(#glowGrad)" />
-      <circle cx="150" cy="256" r="15" fill="#fff8dc" />
-    </g>
+      <path class="shade-off" d="M150 158 C100 158 78 200 62 246 L238 246 C222 200 200 158 150 158 Z" />
+      <ellipse class="rim" cx="150" cy="246" rx="88" ry="8" />
+      <circle class="bulb-off" cx="150" cy="256" r="15" />
 
-    <!-- pull cord: drag the heart down -->
-    <g clip-path="url(#chainClip)">
-      <g
-        class="pull"
-        [class.dragging]="dragging()"
-        [class.snap]="snap()"
-        [style.transform]="'translateY(' + dy() + 'px)'"
-        (pointerdown)="down($event)"
-        (pointermove)="move($event)"
-        (pointerup)="up()"
-        (pointercancel)="up()"
-        (keydown.enter)="keyPull($event)"
-        (keydown.space)="keyPull($event)"
-        tabindex="0"
-        role="button"
-        aria-label="Pull the heart down to toggle the light"
-      >
-        <g class="bob" [class.idle]="!on() && !dragging()">
-          <line class="chain" x1="196" y1="150" x2="196" y2="312" />
-          <path class="heart" d="M196 334 C182 324 184 310 191 310 C194 310 196 312 196 314 C196 312 198 310 201 310 C208 310 210 324 196 334 Z" />
-          <circle cx="196" cy="322" r="28" fill="transparent" />
+      <!-- everything that "lights up" -->
+      <g class="lit">
+        <polygon class="beam" points="66,252 234,252 360,560 -60,560" fill="url(#beamGrad)" />
+        <path d="M150 158 C100 158 78 200 62 246 L238 246 C222 200 200 158 150 158 Z" fill="url(#shadeOn)" />
+        <circle cx="150" cy="258" r="75" fill="url(#glowGrad)" />
+        <circle cx="150" cy="256" r="15" fill="#fff8dc" />
+      </g>
+
+      <!-- pull cord: drag the heart down -->
+      <g clip-path="url(#chainClip)">
+        <g
+          class="pull"
+          [class.dragging]="dragging()"
+          [class.armed]="dy() >= TRIGGER"
+          [style.transform]="'translateY(' + dy() + 'px)'"
+          (pointerdown)="down($event)"
+          (keydown.enter)="keyPull($event)"
+          (keydown.space)="keyPull($event)"
+          tabindex="0"
+          role="button"
+          aria-label="Drag the heart down to toggle the light"
+        >
+          <g class="bob" [class.idle]="!on() && !dragging()">
+            <line class="chain" x1="196" y1="150" x2="196" y2="312" />
+            <path class="heart" d="M196 334 C182 324 184 310 191 310 C194 310 196 312 196 314 C196 312 198 310 201 310 C208 310 210 324 196 334 Z" />
+            <circle cx="196" cy="322" r="30" fill="transparent" />
+          </g>
         </g>
       </g>
     </g>

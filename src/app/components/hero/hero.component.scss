@@ -39,33 +39,28 @@
 }
 
 .hero[data-phase='on'] .darkness { opacity: 0; }
-.hero[data-phase='turningOn'] .darkness { animation: lightsOn 1.9s linear forwards; }
-.hero[data-phase='turningOff'] .darkness { animation: lightsOff 0.9s linear forwards; }
+.hero[data-phase='turningOn'] .darkness { animation: darkGone 2.8s linear forwards; }
+.hero[data-phase='turningOff'] .darkness { animation: lightsOff 1.6s linear forwards; }
 
-@keyframes lightsOn {
-  0%, 8% { opacity: 1; }
-  9%, 12% { opacity: 0.25; }
-  13%, 24% { opacity: 1; }
-  25%, 29% { opacity: 0.15; }
-  30%, 38% { opacity: 0.8; }
-  39%, 42% { opacity: 0.1; }
-  43%, 55% { opacity: 0.6; }
-  56%, 60% { opacity: 0; }
-  61%, 64% { opacity: 0.35; }
-  65%, 100% { opacity: 0; }
+/* the dark layer disappears while the big heart covers the screen */
+@keyframes darkGone {
+  0%, 28% { opacity: 1; }
+  29%, 100% { opacity: 0; }
 }
 
+/* room flickers and goes dark */
 @keyframes lightsOff {
-  0% { opacity: 0; }
-  15% { opacity: 0.7; }
+  0%, 8% { opacity: 0; }
+  14% { opacity: 0.6; }
   20% { opacity: 0.1; }
-  35% { opacity: 0.9; }
-  45% { opacity: 0.3; }
-  60%, 100% { opacity: 1; }
+  30% { opacity: 0.8; }
+  36% { opacity: 0.2; }
+  48% { opacity: 0.9; }
+  56% { opacity: 0.4; }
+  70%, 100% { opacity: 1; }
 }
 
 /* ---------- lamp ---------- */
-
 .lamp-wrap {
   position: absolute;
   top: 0;
@@ -118,17 +113,45 @@
   max-width: 1150px;
   margin: 0 auto;
   padding: 120px 24px 70px;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 48px;
   align-items: center;
-  min-height: 100vh;
-  min-height: 100dvh;
   align-content: center;
 }
 
 .hero[data-phase='off'] .content,
 .hero[data-phase='banner'] .content { visibility: hidden; }
+
+/* going back: the home page fades away */
+.hero[data-phase='turningOff'] .content { animation: contentOut 0.7s ease forwards; }
+
+@keyframes contentOut {
+  to { opacity: 0; transform: translateY(-24px) scale(0.98); filter: blur(8px); }
+}
+
+/* arriving: the home page builds in piece by piece while the heart dissolves */
+.hero[data-phase='turningOn'] {
+  .hello,
+  .name,
+  .typing-line,
+  .role-toggle,
+  .photo { animation: enterUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+  .hello { animation-delay: 1s; }
+  .name { animation-delay: 1.15s; }
+  .typing-line { animation-delay: 1.3s; }
+  .role-toggle { animation-delay: 1.45s; }
+  .role-card { animation: cardIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 1.6s both; }
+  .photo { animation-delay: 1.2s; }
+}
+
+@keyframes enterUp {
+  from { opacity: 0; transform: translateY(44px) scale(0.95); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
 
 .hello {
   color: var(--primary);
@@ -147,19 +170,6 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-/* name "buzzes" while the light is catching */
-.hero[data-phase='turningOn'] .darkness { animation: darkGone 1.6s linear forwards; }
-
-@keyframes darkGone {
-  0%, 45% { opacity: 1; }
-  46%, 100% { opacity: 0; }
-}
-
-@keyframes buzz {
-  0%, 8%, 13%, 24%, 30%, 38%, 43%, 55%, 100% { filter: drop-shadow(0 0 0 transparent); }
-  9%, 25%, 39%, 56% { filter: drop-shadow(0 0 14px var(--glow)); }
 }
 
 .typing-line {
@@ -367,29 +377,6 @@
   50% { transform: translateY(-14px) rotate(6deg); }
 }
 
-/* responsive */
-@media (max-width: 900px) {
-  .content { grid-template-columns: 1fr; padding-top: 130px; gap: 36px; }
-  .photo { order: -1; }
-  .frame { width: min(260px, 66vw); }
-  .lamp-wrap { transform: translateX(-50%) scale(0.6); }
-  .hero[data-phase='on'] .lamp-wrap { left: calc(100% - 60px); transform: translateX(-50%) scale(0.5); }
-  .keyboard { display: none; }
-  .hero { --bt: 270px; }
-}
-
-@media (max-height: 640px) {
-  .tubes { font-size: clamp(2rem, 7vw, 3.4rem); }
-  .kicker { font-size: 0.7rem; }
-}
-
-
-
-
-
-
-
-
 /* ---------- glowing name (no banner) ---------- */
 .banner {
   --off: #5e3f51;
@@ -411,12 +398,21 @@
   transition: opacity 0.6s;
 
   &.gone { opacity: 0; visibility: hidden; }
-  &.out { animation: signOut 1.6s linear forwards; }
+  &.out { animation: bannerOut 2.8s linear forwards; }
 }
 
-@keyframes signOut {
-  0%, 45% { opacity: 1; }
-  46%, 100% { opacity: 0; }
+/* the name fades away as the heart covers the screen */
+@keyframes bannerOut {
+  0%, 28% { opacity: 1; transform: none; }
+  34%, 100% { opacity: 0; transform: scale(1.06); }
+}
+
+/* going back: the dim name fades in again after the room goes dark */
+.hero[data-phase='turningOff'] .banner { animation: bannerIn 1s ease 0.6s both; }
+
+@keyframes bannerIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* soft pink light behind the text, only after it turns on */
@@ -468,12 +464,39 @@
   color: var(--off);
 }
 
+/* hearts and stars floating up from the name */
+.sparks {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    left: var(--x);
+    bottom: 18%;
+    opacity: 0;
+    font-size: calc(1rem * var(--s, 1));
+    color: #ff9ac6;
+    filter: drop-shadow(0 0 6px #ff7eb6);
+  }
+}
+
 /* ---------- when the heart is pulled ---------- */
 .lit {
-  .glow { animation: glowOn 1.2s ease 2.2s forwards; }
-  .tube { animation: tubeOn 1.2s linear calc(0.5s + var(--i) * 0.17s) both; }
+  .glow { animation: glowOn 1.2s ease 2.2s forwards, glowPulse 2.2s ease-in-out 3.4s infinite; }
+
+  /* letters flicker on one by one, then keep glowing in a wave */
+  .tube {
+    animation:
+      tubeOn 1.2s linear calc(0.5s + var(--i) * 0.17s) both,
+      breathe 1.8s ease-in-out calc(1.8s + var(--i) * 0.17s) infinite;
+  }
+
   .kicker { animation: textOn 0.8s linear 2.4s both; }
   .role { animation: textOn 0.8s linear 2.6s both; }
+
+  .sparks i { animation: rise 3.2s ease-out calc(2.4s + var(--d, 0s)) infinite; }
 }
 
 @keyframes tubeOn {
@@ -487,6 +510,11 @@
   67%, 100% { color: #fff; text-shadow: var(--neon); }
 }
 
+@keyframes breathe {
+  0%, 100% { text-shadow: var(--neon); }
+  50% { text-shadow: 0 0 4px #fff, 0 0 18px #ff9ac6, 0 0 42px #ff7eb6, 0 0 90px #ec5f98; }
+}
+
 @keyframes textOn {
   0%, 30% { color: var(--off); }
   31%, 50% { color: #ffd0e4; }
@@ -494,8 +522,17 @@
   66%, 100% { color: #ffd0e4; }
 }
 
-@keyframes glowOn {
-  to { opacity: 1; }
+@keyframes glowOn { to { opacity: 1; } }
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(0) scale(0.5) rotate(0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-200px) scale(1.1) rotate(25deg); }
 }
 
 /* ---------- the heart that carries us to the home page ---------- */
@@ -513,11 +550,29 @@
 }
 
 .hero[data-phase='turningOn'] .wipe {
-  animation: heartWipe 1.6s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+  animation: heartWipe 2.4s cubic-bezier(0.6, 0, 0.3, 1) forwards;
 }
 
+/* grows to fill the screen, then dissolves while the home page appears */
 @keyframes heartWipe {
   0% { opacity: 1; transform: translate(-50%, -50%) scale(0.2); }
-  55% { opacity: 1; transform: translate(-50%, -50%) scale(55); }
+  40% { opacity: 1; transform: translate(-50%, -50%) scale(55); }
   100% { opacity: 0; transform: translate(-50%, -50%) scale(70); }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .hero { --bt: 270px; }
+  .content { grid-template-columns: 1fr; padding-top: 130px; gap: 36px; }
+  .photo { order: -1; }
+  .frame { width: min(260px, 66vw); }
+  .lamp-wrap { transform: translateX(-50%) scale(0.6); }
+  .hero[data-phase='on'] .lamp-wrap { left: calc(100% - 60px); transform: translateX(-50%) scale(0.5); }
+  .keyboard { display: none; }
+}
+
+/* short laptop screens */
+@media (max-height: 640px) {
+  .tubes { font-size: clamp(2rem, 7vw, 3.4rem); }
+  .kicker { font-size: 0.7rem; }
 }

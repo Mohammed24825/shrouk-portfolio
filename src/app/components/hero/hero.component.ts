@@ -18,14 +18,22 @@ export class HeroComponent {
   typing = signal(false);
   activeKey = signal('');
   imgFailed = signal(false);
-
-    signWords = ['Shrouk', 'Ashraf'].map((w, wi, arr) => 
-    {
-      const offset = arr.slice(0, wi).join('').length;
-      return w.split('').map((c, i) => ({ c, i: offset + i }));
-    });
-
   intro = computed(() => ['banner', 'turningOn'].includes(this.state.phase()));
+
+  /* splits the name into letters so each one can light up on its own */
+  signWords = ['Shrouk', 'Ashraf'].map((w, wi, arr) => {
+    const offset = arr.slice(0, wi).join('').length;
+    return w.split('').map((c, i) => ({ c, i: offset + i }));
+  });
+
+  /* hearts and stars that float up while the name glows */
+  sparks = Array.from({ length: 14 }, (_, i) => ({
+    icon: ['bi-heart-fill', 'bi-stars', 'bi-heart-fill'][i % 3],
+    x: 6 + ((i * 37) % 88) + '%',
+    d: (i % 5) * 0.35 + 's',
+    s: 0.7 + (i % 4) * 0.25,
+  }));
+
   keyRows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r) => r.split(''));
 
   constructor() {
