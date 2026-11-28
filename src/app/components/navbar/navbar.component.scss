@@ -7,13 +7,29 @@
   opacity: 0;
   transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s, background 0.3s, box-shadow 0.3s;
 
-  &.show { transform: none; opacity: 1; }
+  /* drops down after the page has opened (the delay only applies when it appears) */
+  &.show {
+    transform: none;
+    opacity: 1;
+    transition-delay: 1.8s, 1.8s, 0s, 0s;
+  }
 
   &.scrolled {
     background: color-mix(in srgb, var(--bg) 82%, transparent);
     backdrop-filter: blur(14px);
     box-shadow: 0 10px 30px -18px var(--glow);
   }
+}
+
+/* logo, links and buttons pop in one after another */
+.nav.show {
+  .logo { animation: navIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.9s both; }
+  .links a { animation: navIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(2s + var(--n, 0) * 0.09s) both; }
+  .actions { animation: navIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 2.4s both; }
+}
+
+@keyframes navIn {
+  from { opacity: 0; transform: translateY(-16px) scale(0.9); }
 }
 
 .bar {

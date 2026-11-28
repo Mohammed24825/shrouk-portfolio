@@ -20,7 +20,7 @@ svg {
 .lit { opacity: 0; transition: opacity 0.35s ease; }
 .on .lit { opacity: 1; }
 .flicker .lit { animation: lampFlicker 1.9s linear forwards; }
-.flickerOff .lit { animation: lampFlickerOff 1.6s linear forwards; }
+.flickerOff .lit { animation: lampFlickerOff 1.4s linear 0.8s both; }
 
 .swing {
   transform-origin: 150px 0;

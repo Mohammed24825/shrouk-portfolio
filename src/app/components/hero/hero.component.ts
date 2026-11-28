@@ -34,6 +34,21 @@ export class HeroComponent {
     s: 0.7 + (i % 4) * 0.25,
   }));
 
+  /* hearts and stars that burst out when the page opens and get sucked in when it closes */
+  burst = Array.from({ length: 24 }, (_, i) => {
+    const angle = (i / 24) * Math.PI * 2 + (i % 3) * 0.2;
+    const dist = 240 + (i % 5) * 80;
+    return {
+      icon: ['bi-heart-fill', 'bi-stars', 'bi-suit-heart-fill'][i % 3],
+      dx: Math.round(Math.cos(angle) * dist),
+      dy: Math.round(Math.sin(angle) * dist),
+      r: (i % 2 ? 1 : -1) * (40 + (i % 4) * 30) + 'deg',
+      d: (i % 6) * 0.05 + 's',
+      s: 0.9 + (i % 4) * 0.35,
+      c: ['#ffffff', '#ffd0e4', '#ff9ac6'][i % 3],
+    };
+  });
+
   keyRows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r) => r.split(''));
 
   constructor() {

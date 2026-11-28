@@ -63,6 +63,22 @@
     </svg>
   </div>
 
+  <!-- hearts that burst out (opening) and get sucked in (closing) -->
+  <div class="burst" aria-hidden="true">
+    @for (b of burst; track $index) {
+      <i
+        class="bi"
+        [class]="b.icon"
+        [style.--dx]="b.dx"
+        [style.--dy]="b.dy"
+        [style.--r]="b.r"
+        [style.--d]="b.d"
+        [style.--s]="b.s"
+        [style.--c]="b.c"
+      ></i>
+    }
+  </div>
+
   <!-- the content -->
   <div class="content">
     <div class="text">
@@ -105,7 +121,7 @@
 
           <ul class="highlights">
             @for (h of r.highlights; track h; let i = $index) {
-              <li [style.animation-delay]="i * 120 + 150 + 'ms'">
+              <li [style.--i]="i">
                 <i class="bi bi-heart-fill"></i><span>{{ h }}</span>
               </li>
             }
@@ -113,7 +129,7 @@
 
           <div class="chips">
             @for (s of r.skills; track s; let i = $index) {
-              <span class="chip" [style.animation-delay]="i * 70 + 300 + 'ms'">{{ s }}</span>
+              <span class="chip" [style.--i]="i">{{ s }}</span>
             }
           </div>
         </div>

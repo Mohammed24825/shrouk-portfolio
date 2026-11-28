@@ -5,8 +5,8 @@ export type Phase = 'off' | 'banner' | 'turningOn' | 'on' | 'turningOff';
 
 /* timings in milliseconds */
 const BANNER_MS = 5200; // name flickers on, then keeps glowing
-const ON_MS = 2800;     // heart transition + home page building in
-const OFF_MS = 1700;    // home page fades out, room flickers dark
+const ON_MS = 3200;     // heart transition + home page building in
+const OFF_MS = 2700;    // home page closing + room flickering dark
 
 @Injectable({ providedIn: 'root' })
 export class StateService {
@@ -52,7 +52,7 @@ export class StateService {
       }, OFF_MS);
     };
 
-    // glide back to the top first, then start the lights-off animation
+    // glide back to the top first, then start the closing animation
     if (window.scrollY > 8) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       this.waitForTop(go);

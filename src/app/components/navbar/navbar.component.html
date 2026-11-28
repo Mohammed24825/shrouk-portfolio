@@ -1,4 +1,8 @@
-<header class="nav" [class.show]="state.phase() === 'on'" [class.scrolled]="scrolled()">
+<header
+  class="nav"
+  [class.show]="state.phase() === 'on' || state.phase() === 'turningOn'"
+  [class.scrolled]="scrolled()"
+>
   <div class="bar">
     <a href="#home" class="logo">
       <i class="bi bi-lightbulb-fill"></i>
@@ -6,8 +10,8 @@
     </a>
 
     <nav class="links" [class.open]="menuOpen()">
-      @for (l of links; track l.href) {
-        <a [href]="l.href" (click)="menuOpen.set(false)">{{ l.label }}</a>
+      @for (l of links; track l.href; let i = $index) {
+        <a [href]="l.href" [style.--n]="i" (click)="menuOpen.set(false)">{{ l.label }}</a>
       }
     </nav>
 
