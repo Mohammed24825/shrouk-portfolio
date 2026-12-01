@@ -675,3 +675,44 @@
   .tubes { font-size: clamp(2rem, 7vw, 3.4rem); }
   .kicker { font-size: 0.7rem; }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- no photo: one centered column ---------- */
+.content {
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+  text-align: center;
+  gap: 0;
+}
+
+.hello,
+.typing-line { justify-content: center; }
+
+.keyboard { align-items: center; }
+
+.keyboard .row,
+.keyboard .row:nth-child(n) {
+  margin-left: 0;
+  justify-content: center;
+}
+
+.role-toggle { margin-inline: auto; }
+
+.role-card {
+  margin: 22px auto 0;
+  text-align: left;
+}
